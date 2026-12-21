@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#0058a3">
+<title>行銷課不定期查核｜營業所分數</title>
+<link rel="stylesheet" href="app.css?v=202612211038">
+
+</head><body class="mob">
+<header class="top">
+<div class="r1"><span class="brand">行銷課不定期查核營業所</span><span class="ver" id="ver"></span><span class="dt" id="asof"></span>
+<a class="pill y sp" onclick="sw()">💻 電腦版</a><div class="qt" id="qt"></div></div>
+<div class="r2"><button class="backb" onclick="goBack()">← 返回</button><span class="crumb"><a onclick="goBack()">首頁</a> &gt; 行銷課查核 &gt; <b id="crumbQ"></b></span><div class="fl" id="fl"></div></div>
+</header>
+<main>
+<div class="asof2" id="asof2"></div>
+<div class="kpis" id="kpis"></div>
+<section class="sec" data-tab="ov"><h2>營業所（點卡片直接看該所店家、分數與照片） <span>▾</span></h2><div class="body"><div class="tiles" id="tiles"></div></div></section>
+<section class="sec" id="detail" data-tab="dt"><h2>店家查核明細 <span>▾</span></h2><div class="body"><div id="dhead"></div>
+<div class="ctl">月份：<select id="selM"></select>店家結果：<select id="selRes"><option value="">全部</option><option value="p">達所標準</option><option value="f">未達所標準</option></select>排序：<select id="selSort"><option value="so">營業所順序</option><option value="hi">分數高→低</option><option value="lo">分數低→高</option></select></div>
+<div class="wrap" id="twrap"><table id="tst"></table></div><div id="cards"></div></div></section>
+<section class="sec" data-tab="sm"><h2>營業所成績總表 <span>▾</span></h2><div class="body"><div id="notes"></div><div class="wrap"><table id="tsum"></table></div></div></section>
+<section class="sec" data-tab="ct"><h2>各類別平均得分（較全處平均的落差） <span>▾</span></h2><div class="body"><div class="wrap"><table id="tcat"></table></div></div></section>
+<section class="sec" data-tab="rl"><h2>計分規則與標準 ⓘ <span>▾</span></h2><div class="body"><ul class="rl">
+<li>每家店基準 65 分起（菸酒專 70 分），依啤酒、酒類、泡麵、飲料、易洗樂五大類加減分，另有「其他」加分(0~+3)／扣分(0~-3)。</li>
+<li>營業所分數＝該所本季所有抽查店家平均（<b>整季合併</b>：10、11、12 月的查核全部一起算）。</li>
+<li><b>標準：商化所（新店所、中正所）80 分；其他營業所 75 分以上。</b>每所最少查 6 家、最多 10 家；未滿 6 家者標示「進行中」，分數為暫計。</li>
+<li>第4季資料由業務王後台匯出的原始問卷自動算分（選項後的 +N／−N 加總）；已用第3季 53 家驗證，結果與原表一致。</li>
+<li>「雲泡罐新品 +1」：第3季原表分數未計入此項，第4季依問卷選項計入；可用上方開關切換。</li></ul></div></section>
+<section class="sec closed" data-tab="rl"><h2>版本紀錄 <span>▾</span></h2><div class="body"><div class="wrap"><table><tr><th class="l">序號</th><th>日期</th><th class="l" style="white-space:normal">改了什麼</th></tr>
+<tr><td class="l">#001</td><td>2026/12/21</td><td class="l" style="white-space:normal">套用北部營業處網頁風格（藍黃膠囊、兩列固定頂欄）；電腦版 index.html＋手機版 m.html 共用資料；版本改為純數字序號；更新第4季資料（12 月 42 家，7 所已查滿 6 家；10、11 月業務王無資料）</td></tr>
+<tr><td class="l">舊版 v2.3</td><td>2026/12/18</td><td class="l" style="white-space:normal">主任陳列追蹤表風格＋手機排版（舊版號，序號改制前）</td></tr>
+<tr><td class="l">舊版 v2.2</td><td>2026/12/18</td><td class="l" style="white-space:normal">移除長條圖與最高／最低分卡；店家明細上移；點營業所卡片自動跳轉</td></tr>
+<tr><td class="l">舊版 v2.1</td><td>2026/12/18</td><td class="l" style="white-space:normal">店家查核照片（分類、放大、左右切換）</td></tr>
+<tr><td class="l">舊版 v2.0</td><td>2026/12/18</td><td class="l" style="white-space:normal">新增第4季、返回按鈕、整季合併、雲泡罐 +1 開關</td></tr></table></div></div></section>
+</main>
+<footer><button class="backb" onclick="goBack()">← 返回</button><a onclick="scrollTo({top:0,behavior:'smooth'})">↑ 回到頂部</a><span>行銷課｜北部營業處｜資料來源：第3季查核明細、業務王後台匯出</span></footer>
+<nav class="tabbar" id="tabbar"></nav>
+<div class="modal" id="modal"><div class="mbox" id="mbox"></div></div>
+<div id="lb"><button class="c" onclick="lbClose()">✕</button><button class="l" onclick="lbGo(-1)">‹</button><img id="lbi"><div class="cap" id="lbc"></div><button class="r" onclick="lbGo(1)">›</button></div>
+<script src="data.js?v=202612211038"></script>
+<script src="app.js?v=202612211038"></script>
+</body></html>
