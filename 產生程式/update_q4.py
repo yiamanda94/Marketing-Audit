@@ -18,21 +18,26 @@ for a,b in zip(g,s2):
 st=[]
 for r in range(3,ws.max_row+1):
     v=[c.value for c in ws[r]]
-    if not v[5]: continue
+    if not v[g.index('店家')]: continue
     base,items,tot=scorer.score_row(labels,v); its=[];yun=0
     for lab,p in items:
         k=cat(lab) or ('其他' if lab.startswith('其他') else None)
         if YUN in lab: yun=p; continue
         its.append([k,clean(lab,k),p])
     assert base+sum(p for _,_,p in its)+yun==tot
-    st.append(dict(so=v[12].replace('北部-',''),type=v[3],name=v[5],code=v[6],chk=v[22],time=str(v[20])[5:16].replace('-','/'),month=str(v[2])[:7],base=base,items=its,yun=yun))
+    H=lambda n:v[g.index(n)]
+    st.append(dict(so=H('店家區域').replace('北部-',''),type=H('店家型態'),name=H('店家'),code=H('店家代碼'),chk=H('查核人員姓名'),time=str(H('回報時間'))[5:16].replace('-','/'),month=str(H('月份'))[:7],base=base,items=its,yun=yun))
 d['q4']=dict(stores=st,summ={})
 json.dump(d,open('/home/claude/q4/data2.json','w'),ensure_ascii=False)
 # photos q4
+CODECOL=g.index('店家代碼')
+PHCOL={i:s2[i] for i,x in enumerate(labels) if x and x.startswith('照片上傳') and s2[i] in CATS}
+assert len(PHCOL)==6,PHCOL
 shutil.rmtree(f'{SITE}/photos/q4',ignore_errors=True)
 cnt=collections.Counter(); ph['q4']={}
 for im in sorted(ws._images,key=lambda i:(i.anchor._from.row,i.anchor._from.col)):
-    a=im.anchor._from; code=ws.cell(a.row+1,7).value; c=CATS[a.col-122]
+    a=im.anchor._from; code=ws.cell(a.row+1,CODECOL+1).value; c=PHCOL.get(a.col)
+    if not c: continue
     cnt[(code,c)]+=1; n=cnt[(code,c)]; rel=f'q4/{code}/{c}-{n}.jpg'; p=f'{SITE}/photos/{rel}'
     os.makedirs(os.path.dirname(p),exist_ok=True)
     x=Image.open(io.BytesIO(im._data())).convert('RGB'); x.thumbnail((900,900)); x.save(p,'JPEG',quality=70,optimize=True)
